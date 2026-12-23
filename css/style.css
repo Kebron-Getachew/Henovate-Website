@@ -125,15 +125,6 @@ section[id] {
 
 .btn-phone { padding: 11px 24px; font-size: 0.9rem; }
 
-.btn-static {
-  cursor: default;
-}
-
-.btn-static:hover {
-  transform: none;
-  box-shadow: none;
-}
-
 /* ---------- SECTION HEAD (shared) ---------- */
 .eyebrow {
   font-size: 0.78rem;
@@ -209,7 +200,7 @@ section {
 }
 
 .logo-img {
-  height: 62px;
+  height: 52px;
   width: auto;
 }
 
@@ -924,7 +915,7 @@ a.contact-value:hover { color: var(--color-gold-light); }
   font-size: 1.6rem;
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
   z-index: 90;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .whatsapp-float:hover { transform: scale(1.08); }
@@ -952,13 +943,23 @@ a.contact-value:hover { color: var(--color-gold-light); }
 @media (max-width: 768px) {
   section { padding: 70px 0; }
 
-  .logo-wordmark { display: none; }
+  /* Compact logo: icon + name */
+  .logo-link { gap: 10px; }
+  .logo-img { height: 44px; }
+  .logo-name { font-size: 1.15rem; }
+  .logo-tagline { font-size: 0.55rem; padding-bottom: 0; }
+  .logo-tagline::after,
+  .logo-llc { display: none; }
 
   .main-nav { display: none; }
 
-  .nav-toggle { display: flex; }
+  .nav-toggle { display: flex; width: 44px; height: 44px; }
 
-  .footer-col:not(:first-child) { border-left: none; padding-left: 0; }
+  /* Same selector as the desktop rule, so this one wins */
+  .footer-grid .footer-col:not(:first-child) { border-left: none; padding-left: 0; }
+
+  /* Solid header while open, so it reads as one panel with the menu */
+  .site-header.nav-open { background: var(--color-charcoal); }
 
   .site-header.nav-open .main-nav {
     display: flex;
@@ -969,15 +970,32 @@ a.contact-value:hover { color: var(--color-gold-light); }
     flex-direction: column;
     background: var(--color-charcoal);
     border-bottom: 1px solid var(--color-border);
-    padding: 20px 32px 28px;
-    gap: 18px;
+    align-items: stretch;
+    margin: 0;            /* cancels the desktop margin that left a gap on the right */
+    padding: 8px 24px 20px;
+    gap: 0;
   }
+
+  .main-nav a {
+    padding: 14px 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .main-nav a:last-child { border-bottom: none; }
 
   .header-actions .btn-phone { display: none; }
 
   .hero { min-height: auto; padding: calc(var(--header-height) + 20px) 0 70px; }
 
-  .hero-title { font-size: 2.1rem; }
+  /* Text spans the full width on phones, so darken the photo evenly */
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(19,18,21,0.80) 0%, rgba(19,18,21,0.68) 55%, rgba(19,18,21,0.88) 100%);
+  }
+
+  .hero-title { font-size: 2.15rem; }
+
+  .hero-desc { font-size: 1rem; }
 
   .hero-actions { flex-direction: column; align-items: stretch; }
 
@@ -990,14 +1008,27 @@ a.contact-value:hover { color: var(--color-gold-light); }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 
   .whatsapp-float { width: 50px; height: 50px; font-size: 1.4rem; bottom: 18px; right: 18px; }
+
+  /* Hidden while the hero's own buttons are on screen (see script.js) */
+  .whatsapp-float.is-hidden { opacity: 0; visibility: hidden; }
+
+  /* Leaves room for the tilted outer cards */
+  .fan-wrap { width: 90%; }
 }
 
 @media (max-width: 480px) {
   .container { padding: 0 20px; }
 
-  .hero-title { font-size: 1.8rem; }
+  .site-header.nav-open .main-nav { padding: 8px 20px 20px; }
 
   .about-values { grid-template-columns: 1fr; }
 
 
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.8rem; }
+
+  .contact-card { padding: 32px 20px; }
 }

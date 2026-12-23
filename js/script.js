@@ -77,6 +77,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealTargets.forEach((el) => observer.observe(el));
 
+  // ---------- Floating WhatsApp: hide while the hero buttons are visible (mobile CSS) ----------
+  const heroActions = document.querySelector('.hero-actions');
+  const whatsappFloat = document.querySelector('.whatsapp-float');
+
+  if (heroActions && whatsappFloat) {
+    new IntersectionObserver(([entry]) => {
+      whatsappFloat.classList.toggle('is-hidden', entry.isIntersecting);
+    }).observe(heroActions);
+  }
+
   // ---------- About: card fan reveal ----------
   const fan = document.getElementById('aboutFan');
 
